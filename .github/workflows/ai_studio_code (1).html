@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Nirjala bebe ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-main: #2d1b2e;
+      --text-soft: #6f556e;
+      --btn-grad: linear-gradient(90deg, #f6d365 0%, #fda085 35%, #d988eb 100%);
+      --card-shadow: 0 18px 45px rgba(105, 56, 114, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 18%, #ffd1dc 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, #d7f5e8 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, #d6e4ff 0%, transparent 48%),
+        radial-gradient(circle at 18% 85%, #ffe6c7 0%, transparent 45%),
+        #fdf7fb;
+      position: relative;
+    }
+
+    .bg-deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .deco-item { position: absolute; opacity: 0.45; animation: floatDeco 6s ease-in-out infinite; }
+    @keyframes floatDeco { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.1); } }
+
+    .stage {
+      position: relative; z-index: 2; width: 100%; max-width: 520px; min-height: 100vh;
+      padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+
+    .step { display: none; width: 100%; flex-direction: column; align-items: center; justify-content: center; animation: stepIn 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .step.active { display: flex; }
+    @keyframes stepIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    h1, h2 { font-family: 'Playfair Display', serif; color: #2c172b; line-height: 1.25; }
+    .title-lg { font-size: 28px; margin-bottom: 8px; }
+    .subtitle { font-size: 13.5px; color: var(--text-soft); margin-bottom: 24px; font-weight: 600; }
+
+    .magic-btn {
+      background: var(--btn-grad); border: none; color: #fff; font-family: 'Fredoka', sans-serif;
+      font-size: 15px; font-weight: 600; padding: 13px 34px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 136, 235, 0.38); transition: transform 0.2s ease, opacity 0.3s ease;
+      margin-top: 22px; min-width: 210px;
+    }
+    .magic-btn:hover { transform: translateY(-2px) scale(1.03); }
+    .magic-btn:active { transform: scale(0.97); }
+    .magic-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+    /* STEP 1: CLOCK */
+    .clock-wrap {
+      width: 210px; height: 210px; border-radius: 50%; padding: 8px;
+      background: conic-gradient(#ff9a9e, #fad0c4, #a1c4fd, #fbc2eb, #ff9a9e);
+      box-shadow: 0 16px 36px rgba(173, 114, 185, 0.25); margin: 12px 0 18px;
+    }
+    .clock-face {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle, #fff8fc 40%, #f9e4f1 100%);
+      position: relative; box-shadow: inset 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .clock-num { position: absolute; font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 600; color: #5a3e5c; transform: translate(-50%, -50%); }
+    .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; border-radius: 999px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hour-hand { width: 5px; height: 48px; background: #5a3e5c; margin-left: -2.5px; }
+    .min-hand { width: 3.5px; height: 68px; background: #e84393; margin-left: -1.75px; }
+    .clock-dot { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; background: #e84393; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid #fff; }
+    .digital-time { font-family: 'Fredoka', sans-serif; font-size: 22px; color: #2c172b; letter-spacing: 1px; }
+
+    /* STEP 2: HAPPY BIRTHDAY */
+    .bday-name-title {
+      font-family: 'Fredoka', sans-serif; font-size: 34px;
+      background: linear-gradient(90deg, #ff5e95, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 22px;
+    }
+    .mascots-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 6px 0 12px; animation: bounceSoft 2.4s ease-in-out infinite; }
+    @keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* STEP 3: AGE REVEAL */
+    .digits-row { display: flex; gap: 14px; margin: 14px 0 18px; }
+    .digit-card {
+      width: 66px; height: 82px; background: rgba(255, 255, 255, 0.92); border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); border: 2px solid #f5d8ef;
+      display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', sans-serif; font-size: 42px; color: #46244c;
+    }
+    .reveal-slider-wrap {
+      width: 290px; height: 44px; border-radius: 999px;
+      background: linear-gradient(90deg, #ffe27a, #ffb5e8, #b28dff);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(180, 120, 220, 0.25); overflow: hidden; cursor: pointer;
+    }
+    .reveal-slider-wrap input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 3; }
+    .reveal-text { font-family: 'Fredoka', sans-serif; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,0.2); pointer-events: none; }
+    .reveal-knob {
+      position: absolute; left: 6px; width: 34px; height: 34px; border-radius: 50%; background: #fff;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.2); pointer-events: none; transition: left 0.1s linear;
+    }
+    .age-caption { font-family: 'Fredoka', sans-serif; font-size: 17px; color: #d63384; margin-top: 8px; opacity: 0; transition: opacity 0.5s; }
+    .age-caption.show { opacity: 1; }
+
+    /* STEP 4: CAMERA & POLAROIDS */
+    .polaroid-stack { position: relative; width: 240px; height: 250px; margin: 10px 0 22px; display: flex; align-items: center; justify-content: center; }
+    .polaroid {
+      position: absolute; width: 185px; background: #fff; padding: 10px 10px 28px; border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.16); transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0; transform: scale(0.4) translateY(80px);
+    }
+    .polaroid.shown { opacity: 1; }
+    .polaroid-img { width: 100%; height: 165px; background: #fce7f3; border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
+    .polaroid-cap { font-size: 11px; color: #7a5c79; margin-top: 8px; font-weight: 700; }
+    .camera-btn { background: none; border: none; cursor: pointer; transition: transform 0.15s ease; }
+    .camera-btn:hover { transform: scale(1.07); }
+    .camera-btn:active { transform: scale(0.94); }
+    .camera-flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; transition: opacity 0.25s ease; }
+    .camera-flash.flash { opacity: 0.75; transition: none; }
+
+    /* STEP 5: GIFT BOX */
+    .gift-3d-btn { background: none; border: none; cursor: pointer; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); margin: 18px 0; }
+    .gift-3d-btn:hover { transform: scale(1.06) rotate(-2deg); }
+    .gift-lid { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: center bottom; }
+    .gift-opened .gift-lid { transform: translateY(-48px) rotate(-14deg); opacity: 0.2; }
+
+    /* STEP 6: BALLOONS */
+    .balloons-grid { position: relative; width: 320px; height: 270px; margin: 10px 0; }
+    .balloon-slot { position: absolute; width: 100px; height: 120px; display: flex; align-items: center; justify-content: center; }
+    .balloon-btn { background: none; border: none; cursor: pointer; animation: floatDeco 3.5s ease-in-out infinite; transition: transform 0.2s; }
+    .balloon-btn:hover { transform: scale(1.1); }
+    .compliment-word {
+      font-family: 'Fredoka', sans-serif; font-size: 18px; color: #c2185b; opacity: 0;
+      transform: scale(0.5); transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position: absolute; white-space: nowrap;
+    }
+    .balloon-slot.popped .balloon-btn { display: none; }
+    .balloon-slot.popped .compliment-word { opacity: 1; transform: scale(1); }
+
+    /* STEP 7: MAKE A WISH WAND */
+    .wand-ring-wrap { position: relative; width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; cursor: pointer; margin: 16px 0; }
+    .wand-ring-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .wand-circle-bg { fill: none; stroke: rgba(255,255,255,0.7); stroke-width: 10; }
+    .wand-circle-fg { fill: none; stroke: url(#wandGrad); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 565; stroke-dashoffset: 565; transition: stroke-dashoffset 0.1s linear; }
+    .wand-pct { position: absolute; bottom: 26px; font-family: 'Fredoka', sans-serif; font-size: 13px; color: #7b3f85; }
+    .wish-status { font-family: 'Fredoka', sans-serif; color: #9c27b0; font-size: 15px; min-height: 22px; }
+
+    /* STEP 8: CANDLES */
+    .candles-row { display: flex; gap: 32px; align-items: flex-end; margin: 26px 0 14px; height: 170px; }
+    .candle-btn { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .flame {
+      width: 20px; height: 30px;
+      background: radial-gradient(circle at 50% 70%, #fff7ae 0%, #ffb703 55%, #fb5607 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; box-shadow: 0 0 18px #ffb703;
+      animation: flicker 0.35s ease-in-out infinite alternate; margin-bottom: 4px; transition: all 0.3s ease;
+    }
+    @keyframes flicker { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.08) rotate(3deg); } }
+    .candle-btn.blown .flame { opacity: 0; transform: scale(0.2) translateY(-10px); }
+    .smoke-puff { position: absolute; top: -14px; font-size: 20px; opacity: 0; pointer-events: none; }
+    .candle-btn.blown .smoke-puff { animation: smokeUp 0.9s ease forwards; }
+    @keyframes smokeUp { 0% { opacity: 0.9; transform: translateY(0) scale(0.7); } 100% { opacity: 0; transform: translateY(-28px) scale(1.4); } }
+
+    /* STEP 9: PICK THE CAKE */
+    .cake-preview-box { width: 230px; height: 210px; display: flex; align-items: center; justify-content: center; margin: 6px 0 16px; }
+    .cake-thumbs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .cake-thumb {
+      width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,0.8);
+      border: 2px solid #f2d5ea; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .cake-thumb.selected { border-color: #d946ef; background: #fff; transform: translateY(-4px) scale(1.08); box-shadow: 0 8px 16px rgba(217, 70, 239, 0.2); }
+
+    /* STEP 10: CUT THE CAKE */
+    .cut-stage { position: relative; width: 300px; height: 235px; display: flex; align-items: center; justify-content: center; margin: 10px 0; touch-action: none; }
+    .cake-left-half, .cake-right-slice { transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .cake-cut .cake-left-half { transform: translateX(-14px) rotate(-2deg); }
+    .cake-cut .cake-right-slice { transform: translate(26px, -10px) rotate(8deg); }
+    .knife-el { position: absolute; left: 8px; top: 40px; cursor: grab; z-index: 10; touch-action: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+    .knife-el:active { cursor: grabbing; }
+    .drag-hint { font-size: 12px; color: #7a5c79; font-weight: 700; margin-top: 6px; cursor: pointer; }
+    .yay-msg { font-family: 'Fredoka', sans-serif; font-size: 20px; color: #db2777; margin-top: 6px; opacity: 0; transition: opacity 0.4s; }
+    .yay-msg.show { opacity: 1; }
+
+    /* STEP 11: FINAL LETTER */
+    .letter-paper {
+      width: 100%; max-width: 440px; background: rgba(255, 252, 245, 0.96);
+      border-radius: 18px; border: 2px solid #f4dbe9; box-shadow: var(--card-shadow);
+      padding: 26px 26px 32px; text-align: left; position: relative;
+    }
+    .letter-mascot { text-align: center; margin-bottom: 16px; }
+    .letter-typed { font-family: 'Playfair Display', serif; font-size: 14.5px; line-height: 1.75; color: #3a243b; white-space: pre-wrap; min-height: 240px; }
+    .pencil-cursor { display: inline-block; animation: bounceSoft 0.7s infinite; }
+
+    .particle-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .float-particle { position: absolute; font-size: 24px; animation: riseFade 2.6s ease-out forwards; }
+    @keyframes riseFade { 0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0deg); } 100% { opacity: 0; transform: translateY(-380px) scale(1.3) rotate(25deg); } }
+
+    .upload-pill {
+      margin-top: 10px; font-size: 11px; background: rgba(255,255,255,0.85);
+      border: 1px solid #eccce6; color: #6b476e; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-deco">
+    <span class="deco-item" style="top:8%; left:8%; font-size:18px; color:#f9a8d4;">♡</span>
+    <span class="deco-item" style="top:18%; right:12%; font-size:20px; color:#f59e0b; animation-delay:1s;">✦</span>
+    <span class="deco-item" style="bottom:18%; left:10%; font-size:22px; color:#c084fc; animation-delay:2s;">✦</span>
+    <span class="deco-item" style="bottom:12%; right:9%; font-size:18px; color:#f472b6; animation-delay:3s;">♡</span>
+  </div>
+
+  <div class="particle-layer" id="particleLayer"></div>
+  <div class="camera-flash" id="cameraFlash"></div>
+
+  <main class="stage">
+
+    <!-- STEP 1: COUNTDOWN CLOCK -->
+    <section class="step active" id="step-1">
+      <h1 class="title-lg">Something special<br>is about to begin ✨</h1>
+      <p class="subtitle">Let's start the countdown...</p>
+      <div class="clock-wrap">
+        <div class="clock-face" id="clockFace">
+          <div class="hand hour-hand" id="hourHand"></div>
+          <div class="hand min-hand" id="minHand"></div>
+          <div class="clock-dot"></div>
+        </div>
+      </div>
+      <div class="digital-time" id="digitalTime">11:50</div>
+      <button class="magic-btn hidden" id="clockBtn" onclick="nextStep(2)">✨ It's your special day! ✨</button>
+    </section>
+
+    <!-- STEP 2: HAPPY BIRTHDAY -->
+    <section class="step" id="step-2">
+      <h1 class="bday-name-title" id="bdayTitle">Happy Birthday, Nirjala bebe.</h1>
+      <div class="mascots-row">
+        <svg width="115" height="115" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="70" rx="38" ry="34" fill="#fff" stroke="#4a2c38" stroke-width="3"/>
+          <ellipse cx="42" cy="36" rx="10" ry="18" transform="rotate(-12 42 36)" fill="#fff" stroke="#4a2c38" stroke-width="3"/>
+          <ellipse cx="78" cy="36" rx="10" ry="18" transform="rotate(12 78 36)" fill="#fff" stroke="#4a2c38" stroke-width="3"/>
+          <polygon points="52,32 68,32 60,10" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="46" cy="68" r="4" fill="#4a2c38"/>
+          <circle cx="74" cy="68" r="4" fill="#4a2c38"/>
+          <ellipse cx="36" cy="76" rx="6" ry="3.5" fill="#fbcfe8"/>
+          <ellipse cx="84" cy="76" rx="6" ry="3.5" fill="#fbcfe8"/>
+          <path d="M55 76 Q60 81 65 76" fill="none" stroke="#4a2c38" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="18,88 38,76 32,98" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+        </svg>
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="32" cy="40" r="12" fill="#8b5a2b" stroke="#4a2c38" stroke-width="3"/>
+          <circle cx="88" cy="40" r="12" fill="#8b5a2b" stroke="#4a2c38" stroke-width="3"/>
+          <ellipse cx="60" cy="68" rx="38" ry="34" fill="#a06936" stroke="#4a2c38" stroke-width="3"/>
+          <ellipse cx="60" cy="76" rx="15" ry="11" fill="#f5deb3"/>
+          <circle cx="45" cy="62" r="4" fill="#2d1b2e"/>
+          <circle cx="75" cy="62" r="4" fill="#2d1b2e"/>
+          <ellipse cx="60" cy="73" rx="5" ry="3.5" fill="#2d1b2e"/>
+          <polygon points="50,35 70,35 60,12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          <rect x="42" y="88" width="36" height="20" rx="5" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+          <rect x="58" y="78" width="4" height="10" fill="#fde047"/>
+          <circle cx="60" cy="75" r="3.5" fill="#f97316"/>
+        </svg>
+      </div>
+      <button class="magic-btn" onclick="nextStep(3)">Continue →</button>
+    </section>
+
+    <!-- STEP 3: AGE REVEAL -->
+    <section class="step" id="step-3">
+      <h2 class="title-lg" id="ageHeading" style="font-size:23px; max-width:360px;">
+        Let's See How Many Wonderful Years You Have Collected, Nirjala bebe
+      </h2>
+      <div class="digits-row">
+        <div class="digit-card" id="digit1">0</div>
+        <div class="digit-card" id="digit2">0</div>
+      </div>
+      <p class="age-caption" id="ageCaption"></p>
+      <div class="reveal-slider-wrap" id="revealSliderWrap" style="margin-top:16px;">
+        <div class="reveal-knob" id="revealKnob">🎈</div>
+        <span class="reveal-text" id="revealLabel">Slide or Tap to Reveal ✨</span>
+        <input type="range" min="0" max="100" value="0" id="ageRange" />
+      </div>
+      <button class="magic-btn hidden" id="ageBtn" onclick="nextStep(4)">Continue →</button>
+    </section>
+
+    <!-- STEP 4: CAMERA POLAROIDS -->
+    <section class="step" id="step-4">
+      <h2 class="title-lg" style="font-size:25px;">Few memories of us</h2>
+      <div class="polaroid-stack" id="polaroidStack"></div>
+      <button class="camera-btn" onclick="snapPolaroid()" title="Tap camera to reveal memories">
+        <svg width="110" height="82" viewBox="0 0 120 90">
+          <rect x="12" y="22" width="96" height="60" rx="14" fill="#fbcfe8" stroke="#4a2c38" stroke-width="3.5"/>
+          <rect x="42" y="10" width="36" height="14" rx="6" fill="#fef08a" stroke="#4a2c38" stroke-width="3"/>
+          <circle cx="60" cy="52" r="20" fill="#fff" stroke="#4a2c38" stroke-width="3.5"/>
+          <circle cx="60" cy="52" r="13" fill="#93c5fd" stroke="#4a2c38" stroke-width="2.5"/>
+          <circle cx="55" cy="47" r="4" fill="#fff" opacity="0.8"/>
+          <circle cx="92" cy="34" r="5" fill="#f43f5e"/>
+        </svg>
+      </button>
+      <p style="font-size:12px; color:#7a5c79; font-weight:700;">Tap the camera 📸 (<span id="snapCount">0</span>/3)</p>
+      <label class="upload-pill">
+        🖼️ Use Your Own Photos
+        <input type="file" accept="image/*" multiple style="display:none;" onchange="loadCustomPhotos(event)">
+      </label>
+      <button class="magic-btn hidden" id="memoryBtn" onclick="nextStep(5)">Continue →</button>
+    </section>
+
+    <!-- STEP 5: GIFT BOX -->
+    <section class="step" id="step-5">
+      <h2 class="title-lg" id="giftHeading" style="font-size:24px;">A Little Surprise For You, Nirjala bebe</h2>
+      <p class="subtitle">Tap the gift to see what's inside ❤️</p>
+      <button class="gift-3d-btn" id="giftBoxBtn" onclick="openGiftBox()">
+        <svg width="175" height="175" viewBox="0 0 160 160">
+          <rect x="30" y="64" width="100" height="76" rx="12" fill="#c084fc" stroke="#7e22ce" stroke-width="3"/>
+          <rect x="70" y="64" width="20" height="76" fill="#9333ea"/>
+          <g class="gift-lid">
+            <rect x="22" y="44" width="116" height="24" rx="8" fill="#d8b4fe" stroke="#7e22ce" stroke-width="3"/>
+            <rect x="70" y="44" width="20" height="24" fill="#7e22ce"/>
+            <path d="M80 44 C54 16, 36 32, 66 44 Z" fill="#a855f7" stroke="#6b21a8" stroke-width="2.5"/>
+            <path d="M80 44 C106 16, 124 32, 94 44 Z" fill="#a855f7" stroke="#6b21a8" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </button>
+      <button class="magic-btn hidden" id="giftBtn" onclick="nextStep(6)">Continue →</button>
+    </section>
+
+    <!-- STEP 6: POP THE BALLOONS -->
+    <section class="step" id="step-6">
+      <h2 class="title-lg" style="font-size:26px;">Pop the Balloons</h2>
+      <p class="subtitle">Tap to see what I think of you ❤️</p>
+      <div class="balloons-grid" id="balloonsGrid"></div>
+      <button class="magic-btn hidden" id="balloonBtn" onclick="nextStep(7)">Continue →</button>
+    </section>
+
+    <!-- STEP 7: MAKE A WISH -->
+    <section class="step" id="step-7">
+      <h2 class="title-lg" style="font-size:28px;">Make a Wish</h2>
+      <p class="subtitle">Tap & hold (or tap) to send a wish to universe.</p>
+      <div class="wand-ring-wrap" id="wandWrap">
+        <svg class="wand-ring-svg" width="210" height="210" viewBox="0 0 210 210">
+          <defs>
+            <linearGradient id="wandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f472b6" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <circle class="wand-circle-bg" cx="105" cy="105" r="90"></circle>
+          <circle class="wand-circle-fg" id="wandProgress" cx="105" cy="105" r="90"></circle>
+        </svg>
+        <svg width="110" height="110" viewBox="0 0 120 120" style="transform: rotate(15deg);">
+          <rect x="56" y="54" width="8" height="58" rx="4" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+          <path d="M40 52 Q26 42 36 28 Q50 38 60 44 Q70 38 84 28 Q94 42 80 52 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+          <path d="M60 60 C34 40 34 18 50 18 C57 18 60 24 60 26 C60 24 63 18 70 18 C86 18 86 40 60 60 Z" fill="#f43f5e" stroke="#be123c" stroke-width="2.5"/>
+          <circle cx="52" cy="30" r="3" fill="#fff" opacity="0.8"/>
+        </svg>
+        <span class="wand-pct" id="wandPct">0%</span>
+      </div>
+      <p class="wish-status" id="wishStatus"></p>
+      <button class="magic-btn hidden" id="wishBtn" onclick="nextStep(8)">Continue →</button>
+    </section>
+
+    <!-- STEP 8: BLOW OUT CANDLES -->
+    <section class="step" id="step-8">
+      <h2 class="title-lg" style="font-size:25px;">Time to Blow Out the Candles</h2>
+      <p class="subtitle">Tap each candle to blow out the flame.</p>
+      <div class="candles-row">
+        <button class="candle-btn" onclick="blowCandle(this)">
+          <div class="smoke-puff">💨</div><div class="flame"></div>
+          <svg width="40" height="105" viewBox="0 0 40 105">
+            <rect x="8" y="8" width="24" height="92" rx="8" fill="#bae6fd" stroke="#7dd3fc" stroke-width="2"/>
+            <path d="M8 28 L32 42 M8 54 L32 68 M8 80 L32 94" stroke="#fff" stroke-width="5" opacity="0.7"/>
+            <line x1="20" y1="0" x2="20" y2="8" stroke="#4a2c38" stroke-width="2.5"/>
+          </svg>
+        </button>
+        <button class="candle-btn" onclick="blowCandle(this)">
+          <div class="smoke-puff">💨</div><div class="flame"></div>
+          <svg width="42" height="122" viewBox="0 0 42 122">
+            <rect x="8" y="8" width="26" height="108" rx="8" fill="#fef08a" stroke="#fde047" stroke-width="2"/>
+            <path d="M8 22 Q15 34 21 24 Q27 36 34 22" fill="#facc15"/>
+            <line x1="21" y1="0" x2="21" y2="8" stroke="#4a2c38" stroke-width="2.5"/>
+          </svg>
+        </button>
+        <button class="candle-btn" onclick="blowCandle(this)">
+          <div class="smoke-puff">💨</div><div class="flame"></div>
+          <svg width="40" height="105" viewBox="0 0 40 105">
+            <rect x="8" y="8" width="24" height="92" rx="8" fill="#fbcfe8" stroke="#f9a8d4" stroke-width="2"/>
+            <path d="M8 22 Q14 34 20 24 Q26 35 32 22" fill="#f472b6"/>
+            <line x1="20" y1="0" x2="20" y2="8" stroke="#4a2c38" stroke-width="2.5"/>
+          </svg>
+        </button>
+      </div>
+      <button class="magic-btn hidden" id="candleBtn" onclick="nextStep(9)">Continue →</button>
+    </section>
+
+    <!-- STEP 9: PICK THE CAKE -->
+    <section class="step" id="step-9">
+      <h2 class="title-lg" style="font-size:28px;">Pick the cake</h2>
+      <div class="cake-preview-box" id="cakePreview"></div>
+      <div class="cake-thumbs" id="cakeThumbs"></div>
+      <button class="magic-btn" onclick="nextStep(10)">Select This Cake 🎂</button>
+    </section>
+
+    <!-- STEP 10: CUT THE CAKE -->
+    <section class="step" id="step-10">
+      <h2 class="title-lg" style="font-size:27px;">Time to Cut the Cake! 🎂</h2>
+      <div class="cut-stage" id="cutStage">
+        <div id="cutCakeContainer" style="display:flex; align-items:center; justify-content:center;"></div>
+        <div class="knife-el" id="knifeEl" title="Drag me across the cake!">
+          <svg width="115" height="46" viewBox="0 0 120 46">
+            <path d="M8 20 L74 14 L78 28 L14 26 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="74" y="15" width="38" height="12" rx="6" fill="#475569"/>
+            <circle cx="75" cy="21" r="5" fill="#f472b6"/>
+            <ellipse cx="67" cy="14" rx="7" ry="4" transform="rotate(-25 67 14)" fill="#f472b6"/>
+            <ellipse cx="83" cy="14" rx="7" ry="4" transform="rotate(25 83 14)" fill="#f472b6"/>
+          </svg>
+        </div>
+      </div>
+      <p class="drag-hint" id="dragHint">Drag the knife across the cake (or tap here)</p>
+      <p class="yay-msg" id="yayMsg">Yeahhhhhh! 🎉</p>
+      <button class="magic-btn hidden" id="cutBtn" onclick="startLetterStep()">One Last Surprise ✨</button>
+    </section>
+
+    <!-- STEP 11: LOVE LETTER -->
+    <section class="step" id="step-11">
+      <div class="letter-paper">
+        <div class="letter-mascot">
+          <svg width="95" height="65" viewBox="0 0 120 75">
+            <ellipse cx="60" cy="44" rx="30" ry="24" fill="#fff" stroke="#4a2c38" stroke-width="2.5"/>
+            <polygon points="35,28 32,8 50,22" fill="#fff" stroke="#4a2c38" stroke-width="2.5"/>
+            <polygon points="85,28 88,8 70,22" fill="#fff" stroke="#4a2c38" stroke-width="2.5"/>
+            <circle cx="48" cy="42" r="3" fill="#4a2c38"/>
+            <circle cx="72" cy="42" r="3" fill="#4a2c38"/>
+            <ellipse cx="60" cy="48" rx="4" ry="2.5" fill="#fbbf24"/>
+            <circle cx="80" cy="20" r="6" fill="#f43f5e"/>
+            <ellipse cx="72" cy="18" rx="7" ry="5" fill="#f43f5e"/>
+            <ellipse cx="88" cy="22" rx="7" ry="5" fill="#f43f5e"/>
+          </svg>
+        </div>
+        <div class="letter-typed" id="letterTyped"></div>
+      </div>
+      <button class="magic-btn hidden" id="replayBtn" onclick="location.reload()">Replay Surprise ↺</button>
+    </section>
+
+  </main>
+
+  <script>
+    const CONFIG = {
+      name: "Nirjala bebe",
+      age: 18,
+      compliments: ["Incredible ✨", "Adorable 🥰", "Mine ❤️", "Kind 🌸"],
+      // Put photo1.jpg, photo2.jpg, photo3.jpg in the same folder as index.html!
+      photos: [
+        { src: "photo1.jpg", caption: "My favorite memory ❤️" },
+        { src: "photo2.jpg", caption: "Always smiling with you ✨" },
+        { src: "photo3.jpg", caption: "Forever & always 🌸" }
+      ],
+      letterText: `My dearest Nirjala bebe,\n\nToday is all about celebrating you, your 18th year, and the beautiful person you are.\n\nI hope this little surprise brought a smile to your face and made your day a little more special.\n\nSome moments are meant to be remembered, and I hope this becomes one of those moments you'll always keep close to your heart.\n\nThank you for being you.\n\nWith lots of love,\n❤️`
+    };
+
+    document.getElementById("bdayTitle").textContent = `Happy Birthday, ${CONFIG.name}.`;
+    document.getElementById("ageHeading").textContent = `Let's See How Many Wonderful Years You Have Collected, ${CONFIG.name}`;
+    document.getElementById("giftHeading").textContent = `A Little Surprise For You, ${CONFIG.name}`;
+
+    let actx = null;
+    function playTone(freq, dur = 0.15, type = "sine") {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, actx.currentTime);
+        g.gain.setValueAtTime(0.05, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(); o.stop(actx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function spawnParticles(emojis, count = 20) {
+      const layer = document.getElementById("particleLayer");
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "float-particle";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (10 + Math.random() * 80) + "vw";
+        el.style.top = (45 + Math.random() * 45) + "vh";
+        el.style.animationDelay = (Math.random() * 0.5) + "s";
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    function nextStep(n) {
+      playTone(660, 0.12);
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById(`step-${n}`).classList.add("active");
+    }
+
+    // STEP 1: CLOCK
+    const clockFace = document.getElementById("clockFace");
+    for (let i = 1; i <= 12; i++) {
+      const num = document.createElement("span");
+      num.className = "clock-num";
+      const ang = (i * 30 - 90) * (Math.PI / 180);
+      num.style.left = (50 + 39 * Math.cos(ang)) + "%";
+      num.style.top = (50 + 39 * Math.sin(ang)) + "%";
+      num.textContent = i;
+      clockFace.appendChild(num);
+    }
+
+    let minute = 50;
+    function updateClock() {
+      document.getElementById("minHand").style.transform = `rotate(${minute * 6}deg)`;
+      document.getElementById("hourHand").style.transform = `rotate(${11 * 30 + (minute / 60) * 30}deg)`;
+      document.getElementById("digitalTime").textContent = minute >= 60 ? "12:00" : `11:${minute}`;
+    }
+    updateClock();
+    const clockInterval = setInterval(() => {
+      minute++; updateClock();
+      if (minute >= 60) {
+        clearInterval(clockInterval);
+        document.getElementById("clockBtn").classList.remove("hidden");
+        spawnParticles(["🎉", "✨", "💖", "🎈"], 22);
+      }
+    }, 450);
+
+    // STEP 3: AGE REVEAL
+    const ageRange = document.getElementById("ageRange");
+    let ageRevealed = false;
+    ageRange.addEventListener("input", () => {
+      const val = parseInt(ageRange.value);
+      document.getElementById("revealKnob").style.left = (6 + (val / 100) * 244) + "px";
+      if (val > 80 && !ageRevealed) triggerAgeReveal();
+    });
+    document.getElementById("revealSliderWrap").addEventListener("click", () => {
+      if (!ageRevealed) { ageRange.value = 100; document.getElementById("revealKnob").style.left = "250px"; triggerAgeReveal(); }
+    });
+
+    function triggerAgeReveal() {
+      ageRevealed = true;
+      const ageStr = String(CONFIG.age).padStart(2, "0");
+      let ticks = 0;
+      const roll = setInterval(() => {
+        document.getElementById("digit1").textContent = Math.floor(Math.random() * 10);
+        document.getElementById("digit2").textContent = Math.floor(Math.random() * 10);
+        playTone(400 + ticks * 25, 0.06);
+        ticks++;
+        if (ticks > 12) {
+          clearInterval(roll);
+          document.getElementById("digit1").textContent = ageStr[0];
+          document.getElementById("digit2").textContent = ageStr[1];
+          document.getElementById("revealLabel").textContent = "Revealed! 🎉";
+          const cap = document.getElementById("ageCaption");
+          cap.textContent = `${CONFIG.age} Years of smiles, memories and beautiful moments ❤️`;
+          cap.classList.add("show");
+          document.getElementById("ageBtn").classList.remove("hidden");
+          spawnParticles(["🎈", "💜", "🎈", "💛"], 18);
+        }
+      }, 65);
+    }
+
+    // STEP 4: POLAROIDS
+    let snapped = 0;
+    const angles = ["-9deg", "6deg", "-3deg"];
+    const defaultArt = [
+      `<svg width="100%" height="100%" viewBox="0 0 160 150"><rect width="160" height="150" fill="#fde2e4"/><circle cx="62" cy="70" r="24" fill="#ff9ebb"/><circle cx="98" cy="70" r="24" fill="#a2d2ff"/><text x="80" y="128" font-size="18" text-anchor="middle" fill="#9d174d">Us Together ♥</text></svg>`,
+      `<svg width="100%" height="100%" viewBox="0 0 160 150"><rect width="160" height="150" fill="#fef3c7"/><circle cx="80" cy="60" r="32" fill="#f9a8d4"/><text x="80" y="68" font-size="32" text-anchor="middle">💑</text><text x="80" y="128" font-size="16" text-anchor="middle" fill="#b45309">Best Day ✨</text></svg>`,
+      `<svg width="100%" height="100%" viewBox="0 0 160 150"><rect width="160" height="150" fill="#e0e7ff"/><text x="80" y="75" font-size="44" text-anchor="middle">💖</text><text x="80" y="128" font-size="16" text-anchor="middle" fill="#4338ca">Forever Us</text></svg>`
+    ];
+
+    function renderPolaroids() {
+      const stack = document.getElementById("polaroidStack");
+      stack.innerHTML = "";
+      CONFIG.photos.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        card.id = `pol-${idx}`;
+        card.style.zIndex = idx + 1;
+        const imgBox = document.createElement("div");
+        imgBox.className = "polaroid-img";
+        if (p.src) {
+          const img = document.createElement("img");
+          img.src = p.src;
+          img.alt = "Memory " + (idx + 1);
+          img.onerror = () => { imgBox.innerHTML = defaultArt[idx % defaultArt.length]; };
+          imgBox.appendChild(img);
+        } else {
+          imgBox.innerHTML = defaultArt[idx % defaultArt.length];
+        }
+        const cap = document.createElement("div");
+        cap.className = "polaroid-cap";
+        cap.textContent = p.caption;
+        card.appendChild(imgBox);
+        card.appendChild(cap);
+        stack.appendChild(card);
+      });
+    }
+    renderPolaroids();
+
+    function snapPolaroid() {
+      const flash = document.getElementById("cameraFlash");
+      flash.classList.add("flash");
+      setTimeout(() => flash.classList.remove("flash"), 80);
+      playTone(880, 0.08, "triangle");
+      if (snapped < CONFIG.photos.length) {
+        const card = document.getElementById(`pol-${snapped}`);
+        card.classList.add("shown");
+        card.style.transform = `rotate(${angles[snapped % angles.length]}) translate(${(snapped - 1) * 14}px, 0)`;
+        snapped++;
+        document.getElementById("snapCount").textContent = snapped;
+        if (snapped >= CONFIG.photos.length) document.getElementById("memoryBtn").classList.remove("hidden");
+      }
+    }
+
+    function loadCustomPhotos(e) {
+      const files = Array.from(e.target.files).slice(0, 3);
+      if (!files.length) return;
+      files.forEach((f, idx) => {
+        const r = new FileReader();
+        r.onload = (ev) => {
+          CONFIG.photos[idx].src = ev.target.result;
+          renderPolaroids();
+          for (let i = 0; i < snapped; i++) {
+            const c = document.getElementById(`pol-${i}`);
+            c.classList.add("shown");
+            c.style.transform = `rotate(${angles[i % angles.length]}) translate(${(i - 1) * 14}px, 0)`;
+          }
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    // STEP 5: GIFT BOX
+    let giftOpened = false;
+    function openGiftBox() {
+      if (giftOpened) return;
+      giftOpened = true;
+      document.getElementById("giftBoxBtn").classList.add("gift-opened");
+      playTone(740, 0.2);
+      spawnParticles(["❤️", "💖", "💗", "💕"], 36);
+      setTimeout(() => document.getElementById("giftBtn").classList.remove("hidden"), 700);
+    }
+
+    // STEP 6: BALLOONS
+    const balloonColors = ["#f472b6", "#38bdf8", "#facc15", "#a855f7"];
+    const balloonPos = [{ top: "10px", left: "110px" }, { top: "85px", left: "20px" }, { top: "70px", right: "20px" }, { bottom: "10px", left: "115px" }];
+    let poppedCount = 0;
+    const bGrid = document.getElementById("balloonsGrid");
+
+    CONFIG.compliments.forEach((word, i) => {
+      const slot = document.createElement("div");
+      slot.className = "balloon-slot";
+      Object.assign(slot.style, balloonPos[i]);
+      slot.innerHTML = `
+        <button class="balloon-btn" style="animation-delay:${i * 0.4}s">
+          <svg width="72" height="105" viewBox="0 0 72 105">
+            <ellipse cx="36" cy="36" rx="28" ry="34" fill="${balloonColors[i]}" />
+            <ellipse cx="26" cy="24" rx="7" ry="11" fill="#fff" opacity="0.35" transform="rotate(-20 26 24)"/>
+            <polygon points="32,70 40,70 36,76" fill="${balloonColors[i]}"/>
+            <path d="M36 76 Q42 88 34 102" fill="none" stroke="#888" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <span class="compliment-word">${word}</span>
+      `;
+      slot.querySelector(".balloon-btn").onclick = () => {
+        slot.classList.add("popped");
+        playTone(520 + i * 90, 0.1, "square");
+        poppedCount++;
+        if (poppedCount >= CONFIG.compliments.length) document.getElementById("balloonBtn").classList.remove("hidden");
+      };
+      bGrid.appendChild(slot);
+    });
+
+    // STEP 7: WAND
+    let wishPct = 0, wishTimer = null;
+    const wandWrap = document.getElementById("wandWrap");
+    function advanceWish() {
+      if (wishPct >= 100) return;
+      wishPct = Math.min(100, wishPct + 4);
+      document.getElementById("wandPct").textContent = wishPct + "%";
+      document.getElementById("wandProgress").style.strokeDashoffset = 565 - (565 * wishPct) / 100;
+      if (wishPct % 20 === 0) spawnParticles(["⭐", "✨"], 4);
+      if (wishPct >= 100) {
+        clearInterval(wishTimer); playTone(980, 0.28);
+        document.getElementById("wishStatus").textContent = "Wish has been sent Successfully ✨";
+        document.getElementById("wishBtn").classList.remove("hidden");
+        spawnParticles(["🌟", "✨", "💫"], 20);
+      }
+    }
+    wandWrap.addEventListener("pointerdown", () => { clearInterval(wishTimer); wishTimer = setInterval(advanceWish, 55); });
+    window.addEventListener("pointerup", () => { if (wishPct > 0 && wishPct < 100) { clearInterval(wishTimer); wishTimer = setInterval(advanceWish, 35); } });
+
+    // STEP 8: CANDLES
+    let blownCount = 0;
+    function blowCandle(btn) {
+      if (btn.classList.contains("blown")) return;
+      btn.classList.add("blown"); playTone(300, 0.15); blownCount++;
+      if (blownCount >= 3) setTimeout(() => { document.getElementById("candleBtn").classList.remove("hidden"); spawnParticles(["✨", "🎂", "💛"], 15); }, 400);
+    }
+
+    // STEP 9 & 10: CAKE
+    const cakeThemes = [
+      { base: "#fff1f2", frost: "#ffe4e6", berry: "#fb7185" },
+      { base: "#f9a8d4", frost: "#fbcfe8", berry: "#e11d48" },
+      { base: "#78350f", frost: "#451a03", berry: "#dc2626" },
+      { base: "#fef08a", frost: "#fef9c3", berry: "#f59e0b" },
+      { base: "#93c5fd", frost: "#dbeafe", berry: "#2563eb" }
+    ];
+    let selectedCake = 1;
+
+    function buildCakeSVG(theme, split = false) {
+      return `
+        <svg width="200" height="190" viewBox="0 0 200 190">
+          <ellipse cx="100" cy="172" rx="82" ry="12" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+          <g class="${split ? 'cake-left-half' : ''}">
+            <rect x="34" y="108" width="132" height="58" rx="14" fill="${theme.base}" stroke="#4a2c38" stroke-width="2.5"/>
+            <path d="M34 118 Q50 135 66 118 Q82 135 100 118 Q118 135 134 118 Q150 135 166 118 L166 108 L34 108 Z" fill="${theme.frost}"/>
+            <rect x="56" y="56" width="88" height="54" rx="12" fill="${theme.base}" stroke="#4a2c38" stroke-width="2.5"/>
+            <path d="M56 66 Q70 82 84 66 Q100 82 116 66 Q130 82 144 66 L144 56 L56 56 Z" fill="${theme.frost}"/>
+            <circle cx="76" cy="50" r="8" fill="${theme.berry}"/>
+            <circle cx="100" cy="46" r="9" fill="${theme.berry}"/>
+            <circle cx="124" cy="50" r="8" fill="${theme.berry}"/>
+            <circle cx="54" cy="102" r="7" fill="${theme.berry}"/>
+            <circle cx="146" cy="102" r="7" fill="${theme.berry}"/>
+          </g>
+          ${split ? `<g class="cake-right-slice">
+            <polygon points="115,108 158,116 154,162 115,158" fill="${theme.base}" stroke="#4a2c38" stroke-width="2.5"/>
+            <polygon points="115,108 158,116 144,128 115,122" fill="${theme.frost}"/>
+            <circle cx="136" cy="108" r="6" fill="${theme.berry}"/>
+          </g>` : ''}
+        </svg>`;
+    }
+
+    function renderCakeChoice() {
+      const theme = cakeThemes[selectedCake];
+      document.getElementById("cakePreview").innerHTML = buildCakeSVG(theme, false);
+      document.getElementById("cutCakeContainer").innerHTML = buildCakeSVG(theme, true);
+      const thumbs = document.getElementById("cakeThumbs");
+      thumbs.innerHTML = "";
+      cakeThemes.forEach((t, idx) => {
+        const b = document.createElement("button");
+        b.className = "cake-thumb" + (idx === selectedCake ? " selected" : "");
+        b.innerHTML = `<span style="width:26px;height:26px;border-radius:50%;background:${t.base};border:2px solid ${t.berry};display:block;"></span>`;
+        b.onclick = () => { selectedCake = idx; playTone(550 + idx * 40, 0.08); renderCakeChoice(); };
+        thumbs.appendChild(b);
+      });
+    }
+    renderCakeChoice();
+
+    const knifeEl = document.getElementById("knifeEl"), cutStage = document.getElementById("cutStage");
+    let draggingKnife = false, cakeWasCut = false;
+    function performCakeCut() {
+      if (cakeWasCut) return;
+      cakeWasCut = true; cutStage.classList.add("cake-cut");
+      knifeEl.style.transition = "all 0.5s ease"; knifeEl.style.left = "195px"; knifeEl.style.top = "110px";
+      playTone(880, 0.25); spawnParticles(["🎂", "🍓", "🎉", "✨"], 26);
+      document.getElementById("yayMsg").classList.add("show");
+      document.getElementById("cutBtn").classList.remove("hidden");
+    }
+    knifeEl.addEventListener("pointerdown", () => { draggingKnife = true; });
+    cutStage.addEventListener("pointermove", (e) => {
+      if (!draggingKnife || cakeWasCut) return;
+      const rect = cutStage.getBoundingClientRect();
+      const x = e.clientX - rect.left - 45, y = e.clientY - rect.top - 20;
+      knifeEl.style.left = Math.max(0, Math.min(200, x)) + "px";
+      knifeEl.style.top = Math.max(10, Math.min(180, y)) + "px";
+      if (x > 130) performCakeCut();
+    });
+    window.addEventListener("pointerup", () => { draggingKnife = false; });
+    document.getElementById("dragHint").addEventListener("click", performCakeCut);
+
+    // STEP 11: LETTER
+    function startLetterStep() {
+      nextStep(11);
+      const box = document.getElementById("letterTyped"), full = CONFIG.letterText;
+      let idx = 0; box.innerHTML = "";
+      const typer = setInterval(() => {
+        idx++;
+        box.innerHTML = full.slice(0, idx) + (idx < full.length ? `<span class="pencil-cursor">✍️</span>` : "");
+        if (idx >= full.length) {
+          clearInterval(typer);
+          document.getElementById("replayBtn").classList.remove("hidden");
+          spawnParticles(["💖", "🌸", "✨"], 18);
+        }
+      }, 36);
+    }
+  </script>
+</body>
+</html>
